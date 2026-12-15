@@ -292,7 +292,7 @@ h3 > .badge, h4 > .badge { font-size: .75rem; letter-spacing: 0; }
     padding: clamp(2rem, 3.6vw, 3rem) 5%;
     border-radius: 1.65rem;
     background-color: var(--hero-bg);
-    background-image: linear-gradient(90deg, var(--hero-bg) 22%, color-mix(in srgb, var(--hero-bg) 90%, transparent) 32%, transparent 55%), var(--hero-image);
+    background-image: linear-gradient(90deg, var(--hero-bg) 22%, color-mix(in srgb, var(--hero-bg) 90%, transparent) 32%, transparent 55%), url(banner.jpg);
     background-size: cover, max(84%, 60rem) auto;
     background-position: right center;
     background-repeat: no-repeat;
@@ -495,7 +495,7 @@ h3 > .badge, h4 > .badge { font-size: .75rem; letter-spacing: 0; }
 @media (max-width: 991.98px) {
     .topnav .navbar-nav { gap: .25rem; }
     .nav-actions { gap: 1rem; }
-    .hero { background-size: cover, auto 100%; background-image: linear-gradient(90deg, var(--hero-bg) 5%, color-mix(in srgb, var(--hero-bg) 93%, transparent) 40%, transparent 85%), var(--hero-image); }
+    .hero { background-size: cover, auto 100%; background-image: linear-gradient(90deg, var(--hero-bg) 5%, color-mix(in srgb, var(--hero-bg) 93%, transparent) 40%, transparent 85%), url(banner.jpg); }
     .hero p { max-width: 19rem; }
     .hero .event-search { max-width: 23rem; }
     .event-grid { gap: 1rem; }
