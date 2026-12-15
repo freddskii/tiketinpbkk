@@ -1,5 +1,6 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
+<?= view('partials/back', ['url' => site_url(area() . '/dashboard'), 'label' => 'Dashboard']) ?>
 <h3 class="mb-3">Payments</h3>
 <div class="card"><div class="card-body"><table class="table dt align-middle">
     <thead><tr><th>Reference</th><th>Booking</th><th>Event</th><th>Method</th><th>Amount</th><th>Status</th><th>Paid at</th><th></th></tr></thead>

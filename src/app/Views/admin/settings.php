@@ -1,5 +1,6 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
+<?= view('partials/back', ['url' => site_url('admin/dashboard'), 'label' => 'Dashboard']) ?>
 <h3 class="mb-3">Settings</h3>
 <div class="card"><div class="card-body">
     <table class="table mb-2">

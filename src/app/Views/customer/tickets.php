@@ -1,5 +1,6 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
+<?= view('partials/back', ['url' => site_url('customer/dashboard'), 'label' => 'Dashboard']) ?>
 <div class="section-heading"><h1>My tickets</h1></div>
 <div class="row g-3">
 <?php foreach ($tickets as $t): ?>

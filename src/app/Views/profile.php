@@ -1,5 +1,6 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
+<?= view('partials/back', ['url' => site_url(user_role() === 'officer' ? 'officer/scan' : user_role() . '/dashboard'), 'label' => user_role() === 'officer' ? 'Check-in' : 'Dashboard']) ?>
 <div class="row g-4">
     <div class="col-md-6"><div class="card"><div class="card-body">
         <h5>My profile</h5>

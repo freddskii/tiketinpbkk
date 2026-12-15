@@ -1,5 +1,6 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
+<?= view('partials/back', ['url' => base_url(), 'label' => 'Home']) ?>
 <div class="section-heading">
     <h1>Explore events</h1>
     <?php if ($q !== '' || $cat || $date): ?><a href="<?= site_url('events') ?>">Clear filters</a><?php endif ?>

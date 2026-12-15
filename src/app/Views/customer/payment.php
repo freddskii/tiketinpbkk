@@ -1,6 +1,8 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
-<div class="row justify-content-center"><div class="col-md-6"><div class="card"><div class="card-body p-4">
+<div class="row justify-content-center"><div class="col-md-6">
+<?= view('partials/back', ['url' => site_url('customer/bookings/' . $b['booking_code']), 'label' => 'Back to booking']) ?>
+<div class="card"><div class="card-body p-4">
     <h4>Payment <?= status_badge($p['payment_status']) ?></h4>
     <table class="table table-sm">
         <tr><td>Reference</td><td><?= esc($p['payment_reference']) ?></td></tr>
@@ -13,7 +15,6 @@
     <?php if ($p['payment_status'] === 'pending' && ! config('Tiketin')->simulatorEnabled()): ?>
         <div class="alert alert-info small mb-0">Waiting for the payment gateway to confirm this payment. Reload this page after paying.</div>
     <?php elseif ($p['payment_status'] === 'pending'): ?>
-        <div class="alert alert-warning small">Sandbox gateway. In production the payment provider calls <code>POST /webhooks/payment</code>; here the buttons send the same signed callback.</div>
         <form method="post" action="<?= site_url('customer/payments/' . $p['payment_reference'] . '/simulate') ?>" class="d-flex flex-wrap gap-2"><?= csrf_field() ?>
             <button name="result" value="paid" class="btn btn-success flex-fill">Simulate: pay</button>
             <button name="result" value="failed" class="btn btn-outline-danger flex-fill">Simulate: fail</button>

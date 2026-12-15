@@ -1,5 +1,6 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
+<?= view('partials/back', ['url' => site_url(area() . '/dashboard'), 'label' => 'Dashboard']) ?>
 <h3 class="mb-3">Reports</h3>
 <div class="card mb-3"><div class="card-body">
     <form class="row g-2" method="get">

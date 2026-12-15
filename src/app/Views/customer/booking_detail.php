@@ -1,5 +1,6 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
+<?= view('partials/back', ['url' => site_url('customer/bookings'), 'label' => 'My bookings']) ?>
 <h3>Booking <?= esc($b['booking_code']) ?> <?= status_badge($b['status']) ?></h3>
 <p class="text-muted"><?= esc($event['event_name']) ?> &middot; <?= esc($event['event_date']) ?> &middot; <?= esc($event['venue']) ?></p>
 <div class="row g-4">

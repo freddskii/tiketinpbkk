@@ -1,5 +1,6 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
+<?= view('partials/back', ['url' => site_url(area() . '/events'), 'label' => 'Manage events']) ?>
 <h3>Ticket categories <small class="text-muted fs-6">- <?= esc($event['event_name']) ?></small></h3>
 <p class="small text-muted">Available = quota - reserved - sold. Quota cannot be set below reserved + sold. Set a category to <em>inactive</em> to stop selling it.</p>
 <div class="card mb-4"><div class="card-body">

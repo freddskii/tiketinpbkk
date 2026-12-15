@@ -1,6 +1,7 @@
 <?php $v = fn ($k, $d = '') => oldv($k, $event[$k] ?? $d); ?>
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
+<?= view('partials/back', ['url' => site_url(area() . '/events'), 'label' => 'Manage events']) ?>
 <h3 class="mb-3"><?= $event ? 'Edit event' : 'New event' ?></h3>
 <div class="card"><div class="card-body">
 <form method="post" enctype="multipart/form-data" action="<?= site_url(area() . '/events' . ($event ? '/' . $event['id'] : '')) ?>"><?= csrf_field() ?>

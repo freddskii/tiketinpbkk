@@ -1,5 +1,6 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
+<?= view('partials/back', ['url' => site_url(area() . '/dashboard'), 'label' => 'Dashboard']) ?>
 <h3 class="mb-3">E-Tickets</h3>
 <div class="card"><div class="card-body"><table class="table dt">
     <thead><tr><th>Ticket</th><th>Attendee</th><th>Event</th><th>Category</th><th>Booking</th><th>Status</th><th>Issued</th></tr></thead>

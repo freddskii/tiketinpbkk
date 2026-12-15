@@ -1,5 +1,6 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
+<?= view('partials/back', ['url' => site_url('customer/dashboard'), 'label' => 'Dashboard']) ?>
 <div class="section-heading"><h1>My bookings</h1></div>
 <?php if (! $bookings): ?>
     <div class="card text-center py-5">

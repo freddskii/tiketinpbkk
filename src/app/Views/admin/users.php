@@ -1,5 +1,6 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
+<?= view('partials/back', ['url' => site_url('admin/dashboard'), 'label' => 'Dashboard']) ?>
 <h3 class="mb-3">Users</h3>
 <div class="card"><div class="card-body">
 <?php foreach (array_merge($users, [['id' => '', 'name' => '', 'email' => '', 'phone' => '', 'role_id' => role_id('customer'), 'status' => 'active']]) as $u): ?>
