@@ -14,7 +14,7 @@
         <div class="alert alert-info small mb-0">Waiting for the payment gateway to confirm this payment. Reload this page after paying.</div>
     <?php elseif ($p['payment_status'] === 'pending'): ?>
         <div class="alert alert-warning small">Sandbox gateway. In production the payment provider calls <code>POST /webhooks/payment</code>; here the buttons send the same signed callback.</div>
-        <form method="post" action="<?= site_url('customer/payments/' . $p['payment_reference'] . '/simulate') ?>" class="d-flex gap-2"><?= csrf_field() ?>
+        <form method="post" action="<?= site_url('customer/payments/' . $p['payment_reference'] . '/simulate') ?>" class="d-flex flex-wrap gap-2"><?= csrf_field() ?>
             <button name="result" value="paid" class="btn btn-success flex-fill">Simulate: pay</button>
             <button name="result" value="failed" class="btn btn-outline-danger flex-fill">Simulate: fail</button>
         </form>

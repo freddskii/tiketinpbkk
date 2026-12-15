@@ -101,3 +101,29 @@ function status_badge(string $s): string
 
     return '<span class="badge bg-' . $c . '">' . esc(ucfirst($s)) . '</span>';
 }
+
+/** Show an organizer's poster first, with local artwork for the demo events. */
+function event_poster(array $event): ?string
+{
+    if ($event['poster']) {
+        return base_url('uploads/' . rawurlencode($event['poster']));
+    }
+
+    return match ($event['slug']) {
+        'tech-seminar-2027' => base_url('assets/seminar.webp'),
+        'jazz-night-live'   => base_url('assets/jazz.webp'),
+        default             => null,
+    };
+}
+
+function category_icon(string $category): string
+{
+    return match ($category) {
+        'Seminar & Workshop'    => 'mic',
+        'Concert & Performance' => 'music-note-beamed',
+        'Education'             => 'mortarboard',
+        'Festival & Exhibition' => 'balloon',
+        'Community'             => 'people',
+        default                 => 'ticket-perforated',
+    };
+}

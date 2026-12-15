@@ -1,6 +1,6 @@
 <?= $this->extend('layouts/main') ?>
 <?= $this->section('content') ?>
-<h3 class="mb-3">My Tickets</h3>
+<div class="section-heading"><h1>My tickets</h1></div>
 <div class="row g-3">
 <?php foreach ($tickets as $t): ?>
     <div class="col-md-6"><div class="card"><div class="card-body d-flex gap-3 qr-row">
@@ -16,5 +16,12 @@
     </div></div></div>
 <?php endforeach ?>
 </div>
-<?php if (! $tickets): ?><p class="text-muted">No tickets yet. Tickets appear here after a payment is verified.</p><?php endif ?>
+<?php if (! $tickets): ?>
+    <div class="card text-center py-5 px-3">
+        <i class="bi bi-ticket-perforated fs-1 text-muted" aria-hidden="true"></i>
+        <h2 class="h4 mt-3">No tickets yet</h2>
+        <p class="text-muted">Your e-tickets will appear here after payment is confirmed.</p>
+        <a class="btn btn-primary mx-auto" href="<?= site_url('customer/bookings') ?>">View my bookings</a>
+    </div>
+<?php endif ?>
 <?= $this->endSection() ?>
