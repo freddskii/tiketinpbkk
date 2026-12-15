@@ -12,6 +12,7 @@ use CodeIgniter\Filters\InvalidChars;
 use CodeIgniter\Filters\PageCache;
 use CodeIgniter\Filters\PerformanceMetrics;
 use CodeIgniter\Filters\SecureHeaders;
+use App\Filters\HomeEntryFilter;
 use App\Filters\RoleFilter;
 
 class Filters extends BaseFilters
@@ -35,6 +36,7 @@ class Filters extends BaseFilters
         'forcehttps'    => ForceHTTPS::class,
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
+        'homeentry'     => HomeEntryFilter::class, // address-bar visits start at the home page
         'role'          => RoleFilter::class, // login + role check, e.g. role:admin,organizer
     ];
 
@@ -75,6 +77,8 @@ class Filters extends BaseFilters
     public array $globals = [
         'before' => [
             'csrf' => ['except' => ['webhooks/*']],
+            // e-mailed reset links must still open when pasted or opened from a mail app
+            'homeentry' => ['except' => ['reset-password/*', 'webhooks/*']],
         ],
         'after' => [
             'secureheaders',
