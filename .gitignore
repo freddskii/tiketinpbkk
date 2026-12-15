@@ -1,0 +1,22 @@
+.env
+src/.env
+src/vendor/
+src/public/uploads/*
+!src/public/uploads/.gitkeep
+!src/public/uploads/.htaccess
+
+# Other env files (keep the example)
+.env.*
+!.env.example
+
+# Windows download metadata
+*Zone.Identifier
+
+# Server backups and dumps
+*.sql
+!docker/mysql/init.sql
+*.tgz
+
+# Cloudflare Tunnel credentials
+.cloudflared/
+*.pem

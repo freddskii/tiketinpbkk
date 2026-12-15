@@ -1,0 +1,29 @@
+# Copy to .env (never commit .env). Full list of CodeIgniter options: https://codeigniter.com/user_guide/general/configuration.html
+
+CI_ENVIRONMENT = development
+app.baseURL = 'http://localhost:8080/'
+
+database.default.hostname = db
+database.default.database = tiketin
+database.default.username = tiketin
+database.default.password = ganti_password_ini
+database.default.DBDriver = MySQLi
+database.default.port = 3306
+
+# PHPUnit database (uses the same password)
+database.tests.password = ganti_password_ini
+
+email.protocol = smtp
+email.SMTPHost = mailpit
+email.SMTPPort = 1025
+email.SMTPCrypto = ''
+
+# Midtrans sandbox server key. Leave empty to use the built-in payment simulator.
+payment.serverKey =
+
+# Secret for HMAC-signed callbacks on /webhooks/payment (not needed for Midtrans or the simulator)
+tiketin.webhookSecret =
+# tiketin.adminFee = 5000
+# tiketin.paymentMinutes = 15
+# Show the simulator buttons even when CI_ENVIRONMENT = production (demo only)
+# tiketin.allowSimulator = true
